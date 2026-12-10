@@ -1,0 +1,6 @@
+{
+  "_comment": "The operator identity is fixed: Athros. Contact for privacy, legal and grievance matters is the authenticated in-app request flow (Profile -> Settings -> Privacy & consent -> Contact the operator), so no email address, postal address, officer name or registration number is published here. Do not add invented contact or registration details. Any business identifier that Athros must publish by law and has not yet supplied is tracked as an owner/legal launch requirement in docs/LEGAL_LAUNCH_REQUIREMENTS.md and is not rendered as a placeholder in the documents.",
+  "operator_legal_name": "Athros",
+  "effective_date": "9 December 2026",
+  "policy_version": "1.1"
+}

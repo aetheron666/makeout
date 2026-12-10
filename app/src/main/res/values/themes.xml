@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.MakeOut" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- Light is the default product theme, so the very first frame is white
+             instead of a black flash. values-night overrides this for members
+             whose device is in dark mode. -->
+        <item name="android:windowBackground">@color/makeout_white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <!-- The system starting window is unavoidable, but it must not draw its own
+         logo: that was the first of two logo screens. It is now the same pure
+         white the Compose splash paints, with a transparent icon, so the
+         transition is a single branded entrance instead of mark → mark+wordmark.
+         A transparent icon is required because the compatibility library would
+         otherwise fall back to the launcher icon and recreate the duplicate. -->
+    <style name="Theme.MakeOut.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/makeout_white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_clear</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.MakeOut</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

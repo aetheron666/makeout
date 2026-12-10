@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The platform starting window is now nothing but the brand background.
+     The SplashScreen compatibility library falls back to the launcher icon when
+     no animated icon is declared, which is exactly the duplicate logo-only
+     frame this release removes, so an explicitly transparent drawable is set
+     instead. The single branded entrance is the Compose BrandSplash. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+</shape>

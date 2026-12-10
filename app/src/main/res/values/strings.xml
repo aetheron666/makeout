@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MakeOut</string>
+    <string name="welcome_headline">Find Your\nPeople.</string>
+    <string name="welcome_subtitle">Dating and friendship discovery for people who want something real.</string>
+    <string name="join_us">Join Us</string>
+
+    <string name="auth_title">Welcome back</string>
+    <string name="auth_subtitle">Sign in to keep the conversation going.</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="continue_with_email">Continue with Email</string>
+    <string name="email_label">Email</string>
+    <string name="send_code">Send code</string>
+    <string name="verify_code">Verify code</string>
+    <string name="otp_label">6-digit code</string>
+    <string name="resend_in">Resend in %1$d s</string>
+    <string name="change_email">Change email</string>
+
+    <string name="nav_discover">Discover</string>
+    <string name="nav_likes">Likes</string>
+    <string name="nav_matches">Matches</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="tab_for_you">For you</string>
+    <string name="tab_nearby">Nearby</string>
+    <string name="action_like">Like</string>
+    <string name="action_pass">Pass</string>
+    <string name="action_message">Intro</string>
+
+    <string name="notification_channel_messages">Messages</string>
+    <string name="notification_channel_matches">Matches</string>
+    <string name="notification_channel_activity">Likes and views</string>
+    <string name="notification_channel_security">Account</string>
+</resources>

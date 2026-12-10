@@ -1,0 +1,170 @@
+[
+  {
+    "prompt_key": "ideal_first_date",
+    "category": "dating",
+    "prompt_text": "My ideal first date is...",
+    "display_order": 10
+  },
+  {
+    "prompt_key": "love_on_first_meetup",
+    "category": "dating",
+    "prompt_text": "Something I love on a first meetup...",
+    "display_order": 11
+  },
+  {
+    "prompt_key": "perfect_weekend_date",
+    "category": "dating",
+    "prompt_text": "My perfect weekend date would be...",
+    "display_order": 12
+  },
+  {
+    "prompt_key": "memorable_date",
+    "category": "dating",
+    "prompt_text": "The most memorable date I can imagine...",
+    "display_order": 13
+  },
+  {
+    "prompt_key": "unconventional_date",
+    "category": "dating",
+    "prompt_text": "An unconventional first-date idea I would try...",
+    "display_order": 14
+  },
+  {
+    "prompt_key": "three_things",
+    "category": "personality",
+    "prompt_text": "Three things that describe me...",
+    "display_order": 20
+  },
+  {
+    "prompt_key": "biggest_green_flags",
+    "category": "personality",
+    "prompt_text": "My biggest green flags...",
+    "display_order": 21
+  },
+  {
+    "prompt_key": "usually_misunderstood",
+    "category": "personality",
+    "prompt_text": "Something people usually misunderstand about me...",
+    "display_order": 22
+  },
+  {
+    "prompt_key": "make_me_laugh",
+    "category": "personality",
+    "prompt_text": "The quickest way to make me laugh...",
+    "display_order": 23
+  },
+  {
+    "prompt_key": "talk_for_hours",
+    "category": "personality",
+    "prompt_text": "A topic I could talk about for hours...",
+    "display_order": 24
+  },
+  {
+    "prompt_key": "unexpected_trait",
+    "category": "personality",
+    "prompt_text": "My most unexpected personality trait...",
+    "display_order": 25
+  },
+  {
+    "prompt_key": "qualities_attractive",
+    "category": "attraction",
+    "prompt_text": "Qualities I find attractive...",
+    "display_order": 30
+  },
+  {
+    "prompt_key": "green_flags_in_person",
+    "category": "attraction",
+    "prompt_text": "My biggest green flags in a person...",
+    "display_order": 31
+  },
+  {
+    "prompt_key": "personality_looking_for",
+    "category": "attraction",
+    "prompt_text": "The personality I am looking for...",
+    "display_order": 32
+  },
+  {
+    "prompt_key": "makes_someone_interesting",
+    "category": "attraction",
+    "prompt_text": "What makes someone interesting to me...",
+    "display_order": 33
+  },
+  {
+    "prompt_key": "small_gestures",
+    "category": "attraction",
+    "prompt_text": "Small gestures that mean a lot to me...",
+    "display_order": 34
+  },
+  {
+    "prompt_key": "meaningful_connection",
+    "category": "attraction",
+    "prompt_text": "My idea of a meaningful connection...",
+    "display_order": 35
+  },
+  {
+    "prompt_key": "perfect_sunday",
+    "category": "lifestyle",
+    "prompt_text": "My perfect Sunday looks like...",
+    "display_order": 40
+  },
+  {
+    "prompt_key": "place_to_revisit",
+    "category": "lifestyle",
+    "prompt_text": "A place I would love to revisit...",
+    "display_order": 41
+  },
+  {
+    "prompt_key": "favourite_evening",
+    "category": "lifestyle",
+    "prompt_text": "My favourite way to spend an evening...",
+    "display_order": 42
+  },
+  {
+    "prompt_key": "small_thing_makes_day",
+    "category": "lifestyle",
+    "prompt_text": "A small thing that makes my day...",
+    "display_order": 43
+  },
+  {
+    "prompt_key": "spontaneous_adventure",
+    "category": "lifestyle",
+    "prompt_text": "My idea of a spontaneous adventure...",
+    "display_order": 44
+  },
+  {
+    "prompt_key": "random_talent",
+    "category": "fun",
+    "prompt_text": "My most random talent...",
+    "display_order": 50
+  },
+  {
+    "prompt_key": "unpopular_opinion",
+    "category": "fun",
+    "prompt_text": "A harmless unpopular opinion I have...",
+    "display_order": 51
+  },
+  {
+    "prompt_key": "travel_anywhere",
+    "category": "fun",
+    "prompt_text": "If I could travel anywhere tomorrow...",
+    "display_order": 52
+  },
+  {
+    "prompt_key": "never_say_no",
+    "category": "fun",
+    "prompt_text": "One thing I would never say no to...",
+    "display_order": 53
+  },
+  {
+    "prompt_key": "weird_obsession",
+    "category": "fun",
+    "prompt_text": "My weirdly specific obsession...",
+    "display_order": 54
+  },
+  {
+    "prompt_key": "ideal_sunday",
+    "category": "lifestyle",
+    "prompt_text": "My ideal Sunday...",
+    "display_order": 45
+  }
+]

@@ -1,0 +1,29 @@
+# Minimal hosted configuration for MakeOut.
+#
+# `supabase config push` applies only the properties declared here and leaves
+# every other hosted setting untouched. These values make the email OTP flow
+# deliver a readable numeric token instead of a localhost magic link.
+
+project_id = "evznvxajasgbqrsqcibf"
+
+[auth]
+site_url = "https://makeout.app"
+additional_redirect_urls = ["https://makeout.app"]
+
+[auth.email]
+# The client accepts a 6-digit code and the UI shows a 10-minute countdown.
+otp_length = 6
+otp_expiry = 600
+# Resend cooldown in the app is 60 s; keep the server no stricter than that.
+max_frequency = "60s"
+
+# Email templates cannot be pushed while the project uses the built-in email
+# provider (Management API returns entitlement_required). The branded files live
+# in ./templates and are applied from the dashboard or Management API once custom
+# SMTP is configured; see EMAIL_TEMPLATES.md.
+#
+# Hosted-only limits that this file does not override:
+#   rate_limit_email_sent = 2 per hour, project-wide (built-in provider)
+#   mailer_templates_custom_contents = false (templates still use ConfirmationURL)
+# Configure custom SMTP and raise rate_limit_email_sent deliberately before
+# expecting 6-digit OTP delivery in production. See docs/16_release_v0_3_1.md.

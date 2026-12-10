@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Outline paper plane, drawn from the supplied reference geometry:
+  a long upper wing, a short lower wing and a single nose. Stroke-only so the
+  Compose Icon tint can drive it in both themes.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+
+    <!-- nose -> middle fold -> bottom tip (lower wing) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.4,13.5 L21.4,2.6 L13.7,21.4 Z" />
+
+    <!-- middle fold -> left tip -> nose (upper wing) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.4,13.5 L2.6,10.1 L21.4,2.6" />
+</vector>

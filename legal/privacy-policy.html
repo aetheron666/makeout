@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MakeOut — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; background: #fff; color: #161616; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 19px; margin: 34px 0 8px; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { font-size: 15px; color: #333; }
+  ul { padding-left: 20px; }
+  .meta { color: #777; font-size: 13px; margin: 0 0 26px; }
+  .note { border-left: 3px solid #FF2994; background: #FFF4F9; padding: 12px 14px; font-size: 14px; color: #4a4a4a; border-radius: 0 8px 8px 0; }
+  .pending { background: #FFF6D6; padding: 1px 5px; border-radius: 4px; font-weight: 600; color: #6b4b00; }
+  a { color: #C4006B; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d0d10; color: #f4f4f6; }
+    p, li { color: #c7c7cd; }
+    .meta { color: #8a8a93; }
+    .note { background: #1b1b21; color: #c7c7cd; }
+    .pending { background: #3a3115; color: #ffd479; }
+    a { color: #FF5FAF; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>MakeOut Privacy Policy</h1>
+<p class="meta">Version {{policy_version}} · Effective {{effective_date}}</p>
+
+<p class="note">This policy describes what the MakeOut Android application actually collects and how it is used. It covers the app as built and operated by Athros for its supported markets, including India. It is a product document, not legal advice, and remains subject to review by qualified counsel.</p>
+
+<h2>1. Who is responsible</h2>
+<p>MakeOut is operated by {{operator_legal_name}}. Athros is the controller (Data Fiduciary, where India's Digital Personal Data Protection Act, 2023 applies) for the personal data described in this policy.</p>
+<p>Every privacy request, complaint or legal notice is handled through one authenticated channel: <strong>Profile → Settings → Privacy &amp; consent → Contact the operator</strong>. From there you can submit an access, correction, deletion, consent-withdrawal or complaint request. Each submission is stored on our servers with a reference number, is visible only to you and to the operator, and is answered within 30 days or sooner where the law requires. Using that channel lets us verify that a request genuinely comes from the account holder, which is why we do not operate an unauthenticated email address for data requests.</p>
+<p>Where another law gives you rights (for example in the EEA or the UK), this policy is intended to meet those rights as well; if a local law gives you a stronger right, that law applies.</p>
+
+<h2>2. Eligibility</h2>
+<p>MakeOut is for adults aged 18 and over. We ask for a date of birth before a profile can be completed, verify that the calculated age is at least 18, and enforce that rule on our servers as well as in the app. We do not knowingly collect data from anyone under 18. If we learn that an account belongs to a minor we delete it.</p>
+
+<h2>3. Information we collect</h2>
+
+<h3>3.1 Account and authentication</h3>
+<ul>
+  <li>Your email address, when you sign in with an email one-time code.</li>
+  <li>If you choose “Continue with Google”: the Google account identifier and the basic profile information Google returns for sign-in (name, email address, profile picture URL). We receive an ID token, verify it with Google, and create a MakeOut session. We never receive your Google password.</li>
+  <li>Session information: an access token and a refresh token, needed to keep you signed in. On the device these are stored encrypted in the Android Keystore-backed store.</li>
+</ul>
+
+<h3>3.2 Profile information you provide</h3>
+<p>Display name, date of birth (stored privately; other members only ever see a derived age), gender, what you are looking for (dating, friendship or both), height, marital status, zodiac sign, biography, relationship goals, “ideal Sunday”, hobbies and interests selected from our catalogue, profile photographs, photograph captions, and the city you enter.</p>
+<p>What other members can see is controlled by your own settings: you can turn off your height, your relationship status, your appearance in visitor lists, and your appearance in discovery entirely.</p>
+
+<h3>3.3 Location</h3>
+<p>MakeOut asks for location only when you choose to use Nearby. We ask for foreground location only — never background location — and the rest of the app, including discovery “For you”, works without it.</p>
+<p>What we store: a deliberately coarsened position (rounded to roughly one kilometre), the time it was updated, and, if you enter one, a city you type yourself. We use it to filter Nearby results to a strict 20 km radius, to calculate an approximate distance, and to place approximate markers on an illustrative map.</p>
+<p><strong>Your exact GPS position is never stored and is never shown to another member.</strong> Distances are rounded (for example “5 km away”). Map markers for another member are derived from a coarsened grid cell plus a per-pair offset that changes daily, so repeated requests cannot be used to triangulate a real position.</p>
+<p>Approximate location sharing is a separate, optional choice and is <strong>off by default</strong>. When you turn it on you choose an audience: everyone on MakeOut, your mutual matches only, or a selected list of people. The server checks that audience on every request, so a member outside it cannot see your marker even by calling the API directly. Turning sharing off removes the marker and clears your selected list. The rest of your profile keeps working without location sharing.</p>
+
+<h3>3.4 Messages and matches</h3>
+<p>Message content, sender and recipient identifiers, timestamps, delivery and read state, and the conversation each message belongs to. A match, a conversation and its messages exist only after a mutual like. We also keep likes and passes you send, and profile views (one row per viewer, target and day).</p>
+<p>Messages are encrypted in transit. <strong>They are not end-to-end encrypted.</strong> The operator and the messaging provider can access message content where necessary to deliver, store and moderate it, and to respond to a lawful request or a safety report.</p>
+
+<h3>3.5 Device and technical information</h3>
+<ul>
+  <li>Device notification token and platform, used to deliver push notifications.</li>
+  <li>App version, and the locale the app reports when it registers for notifications.</li>
+  <li>Network and diagnostic events needed to operate the service (for example a failed upload), and anti-abuse counters such as daily like usage.</li>
+</ul>
+<p>We do not currently integrate a third-party crash-reporting or behavioural-analytics SDK. If we add one, we will say so here before it ships.</p>
+
+<h3>3.6 Advertisements</h3>
+<p>MakeOut is free and supported by advertising. We use Google Mobile Ads (AdMob) for native cards inside discovery and for rewarded video that unlocks extra likes or visitors.</p>
+<ul>
+  <li>The Google Mobile Ads SDK may collect advertising identifiers (such as the Android advertising ID), IP address, approximate location derived from IP, device and app information, and ad interaction and diagnostic data.</li>
+  <li>Where you have consented, advertisements may be personalised. Where you have not, we request non-personalised advertisements.</li>
+  <li>Rewarded ads are verified server-side, using AdMob's server-side verification callback, before any reward is granted. Completion claimed only by the device is never trusted.</li>
+  <li>You can change your advertising choices at any time from Profile → Settings → Legal → Advertising preferences, and from your device's Google settings (Ads → Delete advertising ID or opt out of personalisation).</li>
+</ul>
+<p>We do not use your precise location for advertising targeting, we do not sell personal data, and we do not show ads inside an active private conversation or block registration behind an ad.</p>
+
+<h3>3.7 Safety and moderation</h3>
+<p>Blocks, reports (reason, optional details, optional message reference), moderation decisions and audit records of administrative actions. These are kept so that blocking takes effect immediately and so that abuse can be investigated.</p>
+
+<h3>3.8 Hearts and transactions</h3>
+<p>We store your Heart balance, lifetime totals, the type and amount of each transaction, its server timestamp, an idempotency key and, where relevant, the profile or incoming Like it relates to. The Android app cannot change a balance; every credit and debit is written by a server function. Super Like and unlock transactions are linked to the authenticated account, not to a device, so they survive reinstall and account switching.</p>
+
+<h2>4. Why we use it, and on what basis</h2>
+<ul>
+  <li><strong>Create and secure your account</strong> — email address, Google identifier, session tokens. Basis: performance of our agreement with you.</li>
+  <li><strong>Show you people and show you to them</strong> — profile, photos, preferences, coarsened location. Basis: performance of our agreement, and your consent for location.</li>
+  <li><strong>Matching and messaging</strong> — likes, matches, messages, receipts. Basis: performance of our agreement.</li>
+  <li><strong>Notifications</strong> — device token and your notification preferences. Basis: consent, which you can withdraw in settings.</li>
+  <li><strong>Safety, abuse prevention and rate limits</strong> — reports, blocks, usage counters, technical events. Basis: our legitimate interest in keeping the service safe, and legal obligation where applicable.</li>
+  <li><strong>Advertising</strong> — advertising identifier and SDK data. Basis: consent where required, otherwise non-personalised ads only.</li>
+  <li><strong>Legal claims and compliance</strong> — records relevant to a request or dispute. Basis: legal obligation, and the establishment or defence of legal claims.</li>
+</ul>
+
+<h2>5. Who we share it with</h2>
+<p>We do not sell personal data. We share the minimum necessary with service providers who process it on our instructions:</p>
+<ul>
+  <li><strong>Supabase</strong> — authentication, database, file storage and server functions.</li>
+  <li><strong>Google</strong> — Google Sign-In (identity verification) and Google Mobile Ads (advertising, including server-side reward verification).</li>
+  <li><strong>Firebase Cloud Messaging</strong> — delivery of push notifications where enabled.</li>
+  <li><strong>Nexconn</strong> — real-time chat transport where the Nexconn chat service is enabled for your account. When it is enabled, message content, sender and recipient identifiers, timestamps and read state are processed by Nexconn to deliver messages.</li>
+  <li><strong>GitHub</strong> — release metadata and the update APK are downloaded from GitHub Releases. The request discloses your IP address and app version to GitHub; no account identifier, token or profile data is sent.</li>
+  <li><strong>Cloud infrastructure and object storage</strong> — hosting and media storage used to operate the service. Media is currently stored in Supabase Storage; our schema also supports Oracle Cloud Object Storage and Cloudflare R2, which would be named here if enabled.</li>
+</ul>
+<p>We may also disclose data where required by law, to enforce our Terms, to protect a person's safety, or as part of a merger or acquisition under equivalent protection. We do not share your email address or exact location with other members.</p>
+
+<h2>6. International transfers</h2>
+<p>Our providers may process data outside your country, including in the United States, the European Union and the Asia-Pacific region. Where data leaves India we rely on the transfer mechanisms permitted under applicable law, and we require processors to protect it to a comparable standard. You can ask us which countries are involved.</p>
+
+<h2>7. How long we keep it</h2>
+<ul>
+  <li><strong>Active account:</strong> for as long as your account exists.</li>
+  <li><strong>Deleted account:</strong> your profile, photos, matches and messages are removed and your history is anonymised. Residual copies in encrypted backups are overwritten on the backup rotation cycle (currently up to 30 days).</li>
+  <li><strong>Location:</strong> the stored coarsened position is replaced each time you update it, and is cleared when you stop using Nearby or delete your account.</li>
+  <li><strong>Safety records:</strong> reports and moderation records may be retained after deletion where needed to keep other members safe or to meet a legal obligation, with identifiers minimised.</li>
+  <li><strong>Usage counters:</strong> daily counters are kept for the current and previous day for rate limiting.</li>
+</ul>
+
+<h2>8. Security</h2>
+<p>Data is encrypted in transit (TLS). Session tokens are encrypted at rest on the device with keys held in the Android Keystore. Access to our database is restricted with row-level security so that a member can read only their own profile, their own conversations and the public profile of people they are allowed to see. Precise coordinates are never stored. Server functions run with narrowly scoped credentials, and secrets such as service keys and provider secrets are held server-side only — never in the app. No system is perfectly secure; if a breach affects you we will notify you and the relevant authority as required by law.</p>
+
+<h2>9. Your rights and controls</h2>
+<ul>
+  <li><strong>Access and portability:</strong> request a copy of your data.</li>
+  <li><strong>Correction:</strong> edit your profile at any time in the app; ask us to correct anything you cannot edit.</li>
+  <li><strong>Deletion:</strong> delete your account from Profile → Settings → Delete account, or by request.</li>
+  <li><strong>Withdraw consent:</strong> turn off location, notifications and advertising personalisation at any time. Withdrawing consent stops future processing; it does not affect processing already carried out.</li>
+  <li><strong>Visibility:</strong> pause discovery, hide from visitor lists, hide individual profile fields, block a member, report a member.</li>
+  <li><strong>Nominate:</strong> where the DPDP Act applies, you may nominate someone to exercise your rights if you die or become incapacitated.</li>
+  <li><strong>Complain:</strong> write to our grievance officer first. If unresolved, you may complain to the Data Protection Board of India or your local supervisory authority.</li>
+</ul>
+<p>We respond to requests within 30 days, or sooner where the law requires. We may need to verify your identity before acting; we will not charge a fee for a first request.</p>
+
+<h2>10. Children</h2>
+<p>MakeOut is strictly for adults. We do not knowingly collect data from anyone under 18, do not direct advertising at minors, and do not knowingly process a child's data. If you believe a minor is using MakeOut, report the profile in the app or write to us and we will remove it.</p>
+
+<h2>11. Cookies and similar technologies</h2>
+<p>The Android app does not use browser cookies. Our websites and the advertising and authentication SDKs may use local storage or device identifiers for the purposes described above.</p>
+
+<h2>12. Automated decisions</h2>
+<p>Discovery ranking and matching are automated: they order and select profiles based on your filters and shared interests. They do not make decisions with legal or similarly significant effects, and you can change the inputs at any time through filters and visibility settings.</p>
+
+<h2>13. Changes to this policy</h2>
+<p>If we change how we handle personal data we update this page and its version number, and we tell you in the app before the change takes effect where it materially affects you. Continuing to use MakeOut after that date means you accept the updated policy.</p>
+
+<h2>14. Contact</h2>
+<p>Operator: {{operator_legal_name}}.<br>
+Privacy and data requests: Profile → Settings → Privacy &amp; consent → Contact the operator.<br>
+Grievance: submit a complaint through the same screen. It is routed to the operator's grievance officer, recorded with a reference number, and answered within 30 days.</p>
+<p>Business registration and registered-address details, and the formal legal-notice contact, are supplied by Athros directly on request through that channel. Where an applicable law requires Athros to publish a registration number, registered address or a named officer in this policy, that detail must be added by Athros before public release.</p>
+<p class="meta">Governing law and forum: the laws and courts that apply to Athros as the operator, without prejudice to mandatory protections in your country of residence.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,209 @@
+name: Android release
+
+# Builds a signed production APK, runs the tests, records the signing
+# certificate, then publishes the APK plus makeout-update.json as a GitHub
+# Release. The app reads that release; no token ships in the APK.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   ANDROID_KEYSTORE_BASE64   base64 of the existing release keystore (never a new key)
+#   ANDROID_KEYSTORE_PASSWORD
+#   ANDROID_KEY_ALIAS
+#   ANDROID_KEY_PASSWORD
+#   SUPABASE_URL              https://<ref>.supabase.co
+#   SUPABASE_ANON_KEY
+#   GOOGLE_WEB_CLIENT_ID      optional
+#
+# Release notes come from the tag annotation or the workflow input.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Version name, e.g. 0.8.0"
+        required: true
+      version_code:
+        description: "Monotonically increasing integer version code"
+        required: true
+      release_notes:
+        description: "One note per line (optional)"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            NAME="${{ inputs.version_name }}"
+            CODE="${{ inputs.version_code }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            NAME="${TAG#v}"
+            # Run number is monotonic for this workflow and stays well above
+            # the committed local code (10).
+            CODE="$((100 + GITHUB_RUN_NUMBER))"
+          fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Configure local.properties
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          set -euo pipefail
+          {
+            echo "sdk.dir=$ANDROID_HOME"
+            echo "makeout.supabaseUrl=$SUPABASE_URL"
+            echo "makeout.supabaseAnonKey=$SUPABASE_ANON_KEY"
+            echo "makeout.googleWebClientId=$GOOGLE_WEB_CLIENT_ID"
+            echo "makeout.updateEnabled=true"
+            echo "makeout.updateRepoOwner=${GITHUB_REPOSITORY_OWNER}"
+            echo "makeout.updateRepoName=${GITHUB_REPOSITORY#*/}"
+            echo "makeout.versionName=${{ steps.version.outputs.name }}"
+            echo "makeout.versionCode=${{ steps.version.outputs.code }}"
+          } > local.properties
+
+      - name: Restore release keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not configured. A release must reuse the existing signing key."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > /tmp/makeout-release.jks
+          {
+            echo "storeFile=/tmp/makeout-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+          chmod 600 keystore.properties
+
+      - name: Tests
+        run: ./gradlew :app:testDebugUnitTest --console=plain --no-daemon
+
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease --console=plain --no-daemon
+
+      - name: Checksums and signing certificate
+        id: artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_DIR="app/build/outputs/apk/release"
+          APK=$(find "$APK_DIR" -maxdepth 1 -name "*.apk" | head -n 1)
+          test -n "$APK"
+          OUT="MakeOut-v${{ steps.version.outputs.name }}.apk"
+          cp "$APK" "$OUT"
+          SHA=$(sha256sum "$OUT" | awk '{print $1}')
+          echo "$SHA  $OUT" > "$OUT.sha256"
+          # apksigner is part of the installed build-tools.
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          CERT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" \
+            | grep -i "certificate SHA-256 digest" | head -n 1 \
+            | sed -E 's/.*digest: *//' | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          test -n "$CERT"
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "cert=$CERT" >> "$GITHUB_OUTPUT"
+          echo "Certificate SHA-256: $CERT"
+
+      - name: Write update manifest
+        shell: bash
+        env:
+          NOTES_INPUT: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          NOTES_JSON="[]"
+          if [ -n "${NOTES_INPUT:-}" ]; then
+            NOTES_JSON=$(printf '%s\n' "$NOTES_INPUT" | jq -R . | jq -s 'map(select(length > 0))')
+          fi
+          jq -n \
+            --arg versionName "${{ steps.version.outputs.name }}" \
+            --argjson versionCode "${{ steps.version.outputs.code }}" \
+            --argjson minSupportedVersionCode "${{ steps.version.outputs.code }}" \
+            --arg apkAsset "${{ steps.artifact.outputs.apk }}" \
+            --arg sha256 "${{ steps.artifact.outputs.sha }}" \
+            --arg cert "${{ steps.artifact.outputs.cert }}" \
+            --argjson notes "$NOTES_JSON" \
+            '{
+              versionName: $versionName,
+              versionCode: $versionCode,
+              minSupportedVersionCode: $minSupportedVersionCode,
+              forceUpdate: true,
+              releaseNotes: $notes,
+              apkAsset: $apkAsset,
+              sha256: $sha256,
+              signingCertificateSha256: $cert
+            }' > makeout-update.json
+          cat makeout-update.json
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.version.outputs.tag }}"
+          TITLE="MakeOut ${{ steps.version.outputs.name }}"
+          NOTES=$(jq -r '.releaseNotes | map("- " + .) | join("\n")' makeout-update.json)
+          {
+            echo "$NOTES"
+            echo
+            echo "Version code: ${{ steps.version.outputs.code }}"
+            echo "SHA-256: ${{ steps.artifact.outputs.sha }}"
+            echo "Signing certificate: ${{ steps.artifact.outputs.cert }}"
+          } > release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.artifact.outputs.apk }}" "${{ steps.artifact.outputs.apk }}.sha256" makeout-update.json --clobber
+          else
+            gh release create "$TAG" \
+              "${{ steps.artifact.outputs.apk }}" \
+              "${{ steps.artifact.outputs.apk }}.sha256" \
+              makeout-update.json \
+              --title "$TITLE" \
+              --notes-file release-notes.md
+          fi
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f keystore.properties /tmp/makeout-release.jks

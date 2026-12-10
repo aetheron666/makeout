@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="makeout_black">#FF050505</color>
+    <color name="makeout_surface">#FF0D0D10</color>
+    <color name="makeout_card">#FF17171B</color>
+    <color name="makeout_pink">#FFFF2994</color>
+    <color name="makeout_cyan">#FF18D6ED</color>
+    <color name="makeout_orange">#FFFF741F</color>
+    <color name="makeout_white">#FFFFFFFF</color>
+</resources>
